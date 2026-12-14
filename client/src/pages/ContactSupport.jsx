@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import MatrixBackground from '../components/MatrixBackground';
 import { motion } from 'framer-motion';
+import { API_URL } from '../config/api';
 import {
     MessageCircle,
     Mail,
@@ -45,7 +46,7 @@ const ContactSupport = () => {
 
         try {
             // Call backend API to save contact request
-            const response = await fetch('http://localhost:5000/api/contact', {
+            const response = await fetch(`${API_URL}/api/contact`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

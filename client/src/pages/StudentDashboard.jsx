@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 import { Search, Briefcase, FileText, User, LogOut, BookmarkPlus, MapPin, Clock, Mail } from 'lucide-react';
 
 const StudentDashboard = () => {
@@ -61,7 +62,7 @@ const StudentDashboard = () => {
             // Fetch from backend
             let backendJobs = [];
             try {
-                const res = await axios.get('http://localhost:5000/api/internships');
+                const res = await axios.get(`${API_URL}/api/internships`);
                 backendJobs = res.data || [];
             } catch (apiError) {
                 console.log('Backend fetch failed, loading from local storage only:', apiError);
@@ -145,7 +146,7 @@ const StudentDashboard = () => {
 
         try {
             // Load from backend API
-            const response = await fetch(`http://localhost:5000/api/messages?email=${encodeURIComponent(userEmail)}`);
+            const response = await fetch(`${API_URL}/api/messages?email=${encodeURIComponent(userEmail)}`);
 
             if (response.ok) {
                 const data = await response.json();
@@ -187,7 +188,7 @@ const StudentDashboard = () => {
             try {
                 const token = localStorage.getItem('token');
 
-                await axios.put(`http://localhost:5000/api/users/profile/${userInfo.id || userInfo._id}`, profile, {
+                await axios.put(`${API_URL}/api/users/profile/${userInfo.id || userInfo._id}`, profile, {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
@@ -286,7 +287,7 @@ const StudentDashboard = () => {
                 // Try to submit to backend
                 try {
                     const token = localStorage.getItem('token');
-                    await axios.post('http://localhost:5000/api/internships/apply', {
+                    await axios.post(`${API_URL}/api/internships/apply`, {
                         internshipId: job._id,
                         studentId: userInfo.id || userInfo._id,
                         cvData: cvBase64,

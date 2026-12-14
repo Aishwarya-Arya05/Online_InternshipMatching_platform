@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 
 const ContactUs = () => {
     const [formData, setFormData] = useState({
@@ -26,7 +27,7 @@ const ContactUs = () => {
         setStatus({ type: '', message: '' });
 
         try {
-            const response = await axios.post('http://localhost:5000/api/contact', formData);
+            const response = await axios.post(`${API_URL}/api/contact`, formData);
 
             if (response.data.success) {
                 setStatus({

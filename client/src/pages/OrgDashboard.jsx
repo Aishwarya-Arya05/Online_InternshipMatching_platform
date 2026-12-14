@@ -16,6 +16,7 @@ import {
     MoreVertical
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_URL } from '../config/api';
 
 const OrgDashboard = () => {
     const [activeTab, setActiveTab] = useState('overview');
@@ -268,7 +269,7 @@ const OrgDashboard = () => {
 
         try {
             // Save to MongoDB backend
-            const response = await fetch('http://localhost:5000/api/internships', {
+            const response = await fetch(`${API_URL}/api/internships`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -461,7 +462,7 @@ const OrgDashboard = () => {
 
         try {
             // Send to backend API
-            const response = await fetch('http://localhost:5000/api/messages', {
+            const response = await fetch(`${API_URL}/api/messages`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

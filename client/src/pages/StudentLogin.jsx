@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import MatrixBackground from '../components/MatrixBackground';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 import { GraduationCap, Eye, EyeOff } from 'lucide-react';
 
 const StudentLogin = () => {
@@ -15,7 +16,7 @@ const StudentLogin = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:5000/api/users/login', formData);
+            const res = await axios.post(`${API_URL}/api/users/login`, formData);
 
     
             if (res.data.role !== 'student') {

@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import MatrixBackground from '../components/MatrixBackground';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 import { UserPlus, Briefcase, GraduationCap, Eye, EyeOff } from 'lucide-react';
 
 const Register = () => {
@@ -34,7 +35,7 @@ const Register = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:5000/api/users/register', formData);
+            const res = await axios.post(`${API_URL}/api/users/register`, formData);
             // Auto login after register
             localStorage.setItem('userInfo', JSON.stringify(res.data));
             if (res.data.role === 'student') navigate('/student-dashboard');
