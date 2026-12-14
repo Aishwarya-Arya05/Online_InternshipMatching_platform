@@ -1,10 +1,6 @@
 const Message = require('../models/Message');
-
-// @desc    Get all messages for a user
-// @route   GET /api/messages
-// @access  Public (should be protected in production)
 const getMessages = async (req, res) => {
-    console.log('📥 GET /api/messages');
+    console.log('GET /api/messages');
     console.log('Query params:', req.query);
 
     try {
@@ -14,21 +10,18 @@ const getMessages = async (req, res) => {
             return res.status(400).json({ message: 'Email is required' });
         }
 
-        // Find messages where user is the recipient
+    
         const messages = await Message.find({ toEmail: email })
-            .sort({ createdAt: -1 }); // Newest first
+            .sort({ createdAt: -1 });
 
-        console.log(`✅ Found ${messages.length} messages for ${email}`);
+        console.log(`Found ${messages.length} messages for ${email}`);
         res.status(200).json(messages);
     } catch (error) {
-        console.error('❌ Error fetching messages:', error);
+        console.error('Error fetching messages:', error);
         res.status(500).json({ message: error.message });
     }
 };
 
-// @desc    Send a message
-// @route   POST /api/messages
-// @access  Public (should be protected in production)
 const sendMessage = async (req, res) => {
     console.log('📥 POST /api/messages');
     console.log('Request body:', req.body);
@@ -61,9 +54,6 @@ const sendMessage = async (req, res) => {
     }
 };
 
-// @desc    Mark message as read
-// @route   PUT /api/messages/:id/read
-// @access  Public (should be protected in production)
 const markAsRead = async (req, res) => {
     console.log('📥 PUT /api/messages/:id/read');
     console.log('Message ID:', req.params.id);
@@ -78,19 +68,15 @@ const markAsRead = async (req, res) => {
         message.read = true;
         await message.save();
 
-        console.log('✅ Message marked as read:', message._id);
+        console.log(' Message marked as read:', message._id);
         res.status(200).json(message);
     } catch (error) {
-        console.error('❌ Error marking message as read:', error);
+        console.error('Error marking message as read:', error);
         res.status(400).json({ message: error.message });
     }
 };
-
-// @desc    Get message statistics
-// @route   GET /api/messages/stats
-// @access  Public (should be protected in production)
 const getMessageStats = async (req, res) => {
-    console.log('📥 GET /api/messages/stats');
+    console.log('GET /api/messages/stats');
 
     try {
         const totalMessages = await Message.countDocuments();
@@ -105,10 +91,10 @@ const getMessageStats = async (req, res) => {
             fromStudents: studentMessages
         };
 
-        console.log('✅ Message stats:', stats);
+        console.log('Message stats:', stats);
         res.status(200).json(stats);
     } catch (error) {
-        console.error('❌ Error fetching message stats:', error);
+        console.error('Error fetching message stats:', error);
         res.status(500).json({ message: error.message });
     }
 };

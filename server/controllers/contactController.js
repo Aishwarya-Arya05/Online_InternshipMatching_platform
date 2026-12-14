@@ -1,13 +1,8 @@
 const Contact = require('../models/Contact');
-
-// @desc    Submit contact form
-// @route   POST /api/contact
-// @access  Public
 exports.submitContact = async (req, res) => {
     try {
         const { name, email, subject, message } = req.body;
 
-        // Validate required fields
         if (!name || !email || !subject || !message) {
             return res.status(400).json({
                 success: false,
@@ -15,7 +10,6 @@ exports.submitContact = async (req, res) => {
             });
         }
 
-        // Create contact submission
         const contact = await Contact.create({
             name,
             email,
@@ -38,9 +32,7 @@ exports.submitContact = async (req, res) => {
     }
 };
 
-// @desc    Get all contact submissions (Admin only)
-// @route   GET /api/contact
-// @access  Private/Admin
+
 exports.getAllContacts = async (req, res) => {
     try {
         const contacts = await Contact.find().sort({ createdAt: -1 });
@@ -60,9 +52,6 @@ exports.getAllContacts = async (req, res) => {
     }
 };
 
-// @desc    Update contact status
-// @route   PUT /api/contact/:id
-// @access  Private/Admin
 exports.updateContactStatus = async (req, res) => {
     try {
         const { status } = req.body;

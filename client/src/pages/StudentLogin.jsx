@@ -17,7 +17,7 @@ const StudentLogin = () => {
         try {
             const res = await axios.post('http://localhost:5000/api/users/login', formData);
 
-            // Check if user is actually a student
+    
             if (res.data.role !== 'student') {
                 setError('This account is not registered as a student. Please use the organization login.');
                 return;
@@ -25,7 +25,7 @@ const StudentLogin = () => {
 
             localStorage.setItem('userInfo', JSON.stringify(res.data));
 
-            // Redirect to student dashboard
+        
             const from = location.state?.from?.pathname || '/student-dashboard';
             navigate(from, { replace: true });
         } catch (err) {

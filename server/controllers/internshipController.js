@@ -1,8 +1,4 @@
 const Internship = require('../models/Internship');
-
-// @desc    Get all internships
-// @route   GET /api/internships
-// @access  Public
 const getInternships = async (req, res) => {
     try {
         const internships = await Internship.find().populate('postedBy', 'name email');
@@ -12,23 +8,20 @@ const getInternships = async (req, res) => {
     }
 };
 
-// @desc    Create new internship
-// @route   POST /api/internships
-// @access  Private (Organization)
 const createInternship = async (req, res) => {
-    console.log('📥 Received POST /api/internships');
-    console.log('📦 Request body:', req.body);
+    console.log('Received POST /api/internships');
+    console.log('Request body:', req.body);
 
     const { title, company, location, type, category, duration, description, skills, requirements, stipend, status } = req.body;
 
     if (!title || !description || !company) {
-        console.log('❌ Validation failed - missing required fields');
+        console.log('Validation failed - missing required fields');
         console.log('Title:', title, 'Description:', description, 'Company:', company);
         return res.status(400).json({ message: 'Please add all required fields' });
     }
 
     try {
-        console.log('💾 Attempting to create internship...');
+        console.log('Attempting to create internship...');
         const internship = await Internship.create({
             title,
             company,
@@ -41,12 +34,12 @@ const createInternship = async (req, res) => {
             skills,
             stipend,
             status: status || 'Active',
-            postedBy: req.user?._id // Optional - only if authenticated
+            postedBy: req.user?._id
         });
-        console.log('✅ Internship created successfully:', internship._id);
+        console.log('Internship created successfully:', internship._id);
         res.status(201).json(internship);
     } catch (error) {
-        console.error('❌ Error creating internship:', error.message);
+        console.error('Error creating internship:', error.message);
         console.error('Full error:', error);
         res.status(400).json({ message: error.message });
     }

@@ -17,7 +17,7 @@ const OrgLogin = () => {
         try {
             const res = await axios.post('http://localhost:5000/api/users/login', formData);
 
-            // Check if user is actually an organization
+    
             if (res.data.role !== 'organization') {
                 setError('This account is not registered as an organization. Please use the student login.');
                 return;

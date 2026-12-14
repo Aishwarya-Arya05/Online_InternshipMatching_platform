@@ -18,7 +18,6 @@ const Register = () => {
 
     const [showPassword, setShowPassword] = useState(false);
 
-    // Update role if URL param changes
     useEffect(() => {
         const roleParam = searchParams.get('role');
         if (roleParam === 'org') setFormData(prev => ({ ...prev, role: 'organization' }));

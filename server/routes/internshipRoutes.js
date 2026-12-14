@@ -4,6 +4,6 @@ const { getInternships, createInternship } = require('../controllers/internshipC
 const { protect } = require('../middleware/authMiddleware');
 
 router.get('/', getInternships);
-router.post('/', createInternship); // Removed protect middleware for now
+router.post('/', createInternship); 
 
 module.exports = router;

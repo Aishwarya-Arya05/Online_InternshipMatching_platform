@@ -32,7 +32,6 @@ const OrgDashboard = () => {
         message: ''
     });
 
-    // Form state for posting/editing jobs
     const [jobForm, setJobForm] = useState({
         title: '',
         location: '',
@@ -47,7 +46,6 @@ const OrgDashboard = () => {
         company: ''
     });
 
-    // Organization profile state - will be loaded from userInfo
     const [orgProfile, setOrgProfile] = useState({
         name: '',
         email: '',
@@ -162,8 +160,17 @@ const OrgDashboard = () => {
         const savedApplicants = JSON.parse(localStorage.getItem(`orgApplicants_${userId}`) || '[]');
         console.log('💾 Org Saved Applicants:', savedApplicants);
 
+        // **FILTER: Only show applications for THIS organization's jobs**
+        // Filter by company name matching the current organization
+        const orgApplications = sharedApplications.filter(app => {
+            const matchesCompany = app.company === orgProfile.name;
+            console.log(`Checking app for ${app.company} vs org ${orgProfile.name}: ${matchesCompany}`);
+            return matchesCompany;
+        });
+        console.log(`🏢 Filtered to ${orgProfile.name} applications:`, orgApplications.length);
+
         // Merge shared applications with saved applicants (prioritize saved for status updates)
-        const mergedApplicants = sharedApplications.map(sharedApp => {
+        const mergedApplicants = orgApplications.map(sharedApp => {
             const savedApp = savedApplicants.find(saved => saved.id === sharedApp.id);
             return savedApp || sharedApp; // Use saved version if exists (has updated status)
         });
@@ -171,7 +178,7 @@ const OrgDashboard = () => {
         // Filter out rejected applicants - they should not be shown
         const activeApplicants = mergedApplicants.filter(app => app.status !== 'Rejected');
 
-        console.log('✅ Final Merged Applicants:', activeApplicants);
+        console.log('✅ Final Merged Applicants for', orgProfile.name, ':', activeApplicants);
         console.log('📈 Final Count:', activeApplicants.length);
         console.log('🚫 Rejected Count:', mergedApplicants.length - activeApplicants.length);
 
@@ -188,8 +195,12 @@ const OrgDashboard = () => {
         // Also load any org-specific saved applicants
         const savedApplicants = JSON.parse(localStorage.getItem(`orgApplicants_${userId}`) || '[]');
 
+        // **FILTER: Only show applications for THIS organization's jobs**
+        const orgApplications = sharedApplications.filter(app => app.company === orgProfile.name);
+        console.log(`🏢 Filtered approved to ${orgProfile.name} applications:`, orgApplications.length);
+
         // Merge and get latest status
-        const mergedApplicants = sharedApplications.map(sharedApp => {
+        const mergedApplicants = orgApplications.map(sharedApp => {
             const savedApp = savedApplicants.find(saved => saved.id === sharedApp.id);
             return savedApp || sharedApp;
         });
@@ -199,7 +210,7 @@ const OrgDashboard = () => {
             app.status === 'Accepted' || app.status === 'Hired'
         );
 
-        console.log('✅ Approved Candidates:', approved);
+        console.log('✅ Approved Candidates for', orgProfile.name, ':', approved);
         console.log('📊 Approved Count:', approved.length);
 
         setApprovedCandidates(approved);
